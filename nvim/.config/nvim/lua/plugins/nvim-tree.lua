@@ -196,7 +196,12 @@ end
 vim.api.nvim_create_autocmd({'BufEnter', 'QuitPre'}, {
   nested = false,
   callback = function(e)
-    local tree = require('nvim-tree.api').tree
+    -- Runs before nvim-tree is installed or loaded (e.g. lazy's install window)
+    local ok, api = pcall(require, 'nvim-tree.api')
+    if not ok then
+      return
+    end
+    local tree = api.tree
 
     -- Nothing to do if tree is not opened
     if not tree.is_visible() then
