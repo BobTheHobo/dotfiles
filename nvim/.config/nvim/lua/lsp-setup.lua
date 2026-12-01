@@ -253,6 +253,12 @@ return {
       vim.list_extend(ensure_installed, {
         'stylua', -- Used to format Lua code
       })
+      -- Mason builds asm-lsp from source with cargo
+      if vim.fn.executable 'cargo' == 0 then
+        ensure_installed = vim.tbl_filter(function(name)
+          return name ~= 'asm_lsp'
+        end, ensure_installed)
+      end
       require('mason-tool-installer').setup { ensure_installed = ensure_installed }
 
       require('mason-lspconfig').setup {

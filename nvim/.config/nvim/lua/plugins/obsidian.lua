@@ -19,14 +19,13 @@ return {
       workspaces = {
         {
           name = "personal",
-          -- path = "C:\\Users\\Viet\\Documents\\Viet's Vault",
-          path = "/home/viet/Documents/Viet's Vault",
+          path = vim.fn.expand "~" .. "/Documents/Viet's Vault",
         },
       },
-      -- Completion of wiki links, local markdown links, and tags using nvim-cmp.
+      -- Completion of wiki links, local markdown links, and tags using blink.cmp.
       completion = {
-        -- Set to false to disable completion.
-        nvim_cmp = true,
+        nvim_cmp = false,
+        blink = true,
         -- Trigger completion at 2 chars.
         min_chars = 2,
       },
