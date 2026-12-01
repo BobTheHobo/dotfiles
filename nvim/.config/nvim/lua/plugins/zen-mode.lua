@@ -44,8 +44,10 @@ local opts = {
         place = { 'tabline', 'winbar', 'statusline' }, -- The segment this change applies to.
         unhide = false,
       })
-    vim.fn.system([[tmux set status off]])
-    vim.fn.system([[tmux list-panes -F '\#F' | grep -q Z || tmux resize-pane -Z]])
+    if vim.env.TMUX then
+      vim.fn.system([[tmux set status off]])
+      vim.fn.system([[tmux list-panes -F '\#F' | grep -q Z || tmux resize-pane -Z]])
+    end
   end,
 
   on_close = function()
@@ -54,8 +56,10 @@ local opts = {
       place = {'tabline', 'winbar', 'statusline'},
       unhide = true
     })
-    vim.fn.system([[tmux set status on]])
-    vim.fn.system([[tmux list-panes -F '\#F' | grep -q Z && tmux resize-pane -Z]])
+    if vim.env.TMUX then
+      vim.fn.system([[tmux set status on]])
+      vim.fn.system([[tmux list-panes -F '\#F' | grep -q Z && tmux resize-pane -Z]])
+    end
   end
 }
 

@@ -72,9 +72,16 @@ vim.opt.list = true
 vim.opt.listchars = { tab = '» ', trail = '·', nbsp = '␣' }
 
 -- Sets powershell to be default shell instead of cmd for windows
-local sysname = vim.loop.os_uname().sysname
-if sysname == "Windows" then
-  vim.o.shell = "powershell.exe"
+-- Flags from :help shell-powershell; without them :! and system() calls break.
+if vim.fn.has 'win32' == 1 then
+  vim.o.shelltemp = false
+  vim.o.shell = 'powershell'
+  vim.o.shellcmdflag = '-NoLogo -NoProfile -ExecutionPolicy RemoteSigned -Command '
+    .. '[Console]::InputEncoding=[Console]::OutputEncoding=[System.Text.UTF8Encoding]::new();'
+    .. "$PSDefaultParameterValues['Out-File:Encoding']='utf8';"
+  vim.o.shellpipe = '> %s 2>&1'
+  vim.o.shellquote = ''
+  vim.o.shellxquote = ''
 end
 
 -- Preview substitutions live, as you type!
